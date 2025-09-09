@@ -1,0 +1,21 @@
+name: danya-bot
+services:
+  app:
+    container_name: app
+    build: ./
+    volumes:
+      - ./app:/app
+    environment:
+      BOT_TOKEN: ${TOKEN}
+    networks:
+      internal:
+        ipv4_address: 172.25.0.2
+
+networks:
+  internal:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.25.0.0/24
+          gateway: 172.25.0.1
